@@ -1,0 +1,43 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: dormitory-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: dormitory_management
+      POSTGRES_USER: dormitory_management
+      POSTGRES_PASSWORD: dormitory_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - dormitory_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  laravel:
+    build: .
+    container_name: dormitory-laravel
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: ${APP_KEY:?APP_KEY must be set in .env}
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: dormitory_management
+      DB_USERNAME: dormitory_management
+      DB_PASSWORD: dormitory_password
+
+volumes:
+  dormitory_pgdata:
