@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dormitory Management
 
 A Laravel 12 web application for managing dormitory rooms, beds, residents, reservations, allocations, payments, expenses, maintenance, staff accounts, and financial reports.
@@ -62,3 +63,6 @@ All management pages require authentication. Only administrator accounts can man
 ```sh
 php artisan test
 ```
+=======
+# Dormitory-Management
+>>>>>>> 65c406b9bd11ae116891cea5713d40cf4ba06b28
